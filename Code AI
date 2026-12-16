@@ -1,0 +1,32 @@
+MEME-WORLD/
+│
+├── 00_PROJECT_CORE/
+│   ├── GAME_BIBLE.md
+│   ├── ART_STYLE_GUIDE.md
+│   └── AI_WORKFLOW.md
+│
+├── 01_WORLD_DESIGN/
+│   ├── FOREST_REGION/
+│   ├── DESERT_REGION/
+│   └── WORLD_MAP/
+│
+├── 02_CREATURE_DESIGN/
+│   ├── DRAGONS/
+│   ├── CAPYBARA/
+│   └── MEME_CREATURES/
+│
+├── 03_ANIMATION/
+│   ├── IDLE/
+│   ├── WALK/
+│   ├── ATTACK/
+│   └── SKILLS/
+│
+├── 04_VFX/
+│
+├── 05_ROBLOX_DEVELOPMENT/
+│
+├── 06_PROMPTS/
+│
+├── 07_DELIVERABLES/
+│
+└── 08_REVIEW_AND_FEEDBACK/
