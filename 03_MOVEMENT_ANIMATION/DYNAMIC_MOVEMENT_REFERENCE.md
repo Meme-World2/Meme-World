@@ -1,18 +1,38 @@
 # MEME WORLD — Dynamic Movement Reference & Production Brief
 
 Status: APPROVED DIRECTION / REFERENCE-DRIVEN
-Player rig target: R6
+Player rig target: R6 (subject to rig audit)
 Visual direction: Premium Stylized 3D, slightly cartoon-like, readable at Roblox camera distance
 Movement direction: Hybrid — natural weight and smoothness + responsive anime-action agility
+Camera direction: Third-person full-character action camera
 
 ## Source references supplied by the project owner
 
-The following clips were supplied in the planning conversation. They are not yet stored as binary files in this repository; add the original MP4 files to this folder through GitHub's web upload before expecting collaborators/Claude to open them from GitHub.
+The project owner has uploaded multiple MP4 reference clips to this folder. Treat them as visual references for movement quality, timing, transitions, VFX, and camera framing. Review all available clips before proposing implementation. Do not assume a clip is an importable animation asset.
 
-- `Ref Animation 2.mp4` — primary gameplay reference (approximately 64 seconds). Shows a WIP anime-inspired open-world movement system: wall traversal/climbing, fast aerial movement/dashes, momentum-driven jumps across vertical terrain, and pronounced speed trails.
-- `v1c044g50000dbfjomnog65j9j6bpqsg.mp4` — secondary R6/block-rig animation/VFX test (approximately 11 seconds). Use as a supporting technical reference, not as the main target for the full movement system.
+## Core camera and combat vision — THIRD PERSON
 
-## What MEME WORLD should take from the primary reference
+MEME WORLD is designed primarily as a third-person action-adventure game. The camera should normally show the player's character from behind and far enough away to read the full body, movement poses, traversal, and VFX. The intended combat inspiration is the full-character third-person readability of Pokémon Legends: Z-A, adapted into MEME WORLD's own identity.
+
+Camera requirements:
+- Keep the player character visible head-to-toe during ordinary exploration and most traversal.
+- In combat, frame the player, their active Meme companion(s), and the target/enemy together whenever practical.
+- Use a smooth follow camera with damped position and rotation; avoid abrupt snapping.
+- Allow orbit/rotation around the character so players can inspect the world and combat.
+- Adjust camera distance and framing contextually for sprinting, aerial movement, wall climbing, gliding, and combat, while preserving visibility of the character.
+- Use subtle FOV changes or camera offsets for speed and impact only when they improve readability.
+- Avoid excessive shake, forced zoom, clipping into walls, and camera motion that causes discomfort.
+- Keep important gameplay information visible: landing zones, climbable surfaces, enemy attacks, companion actions, and hazards.
+- Support keyboard/mouse, controller, and mobile touch controls. Provide sensible camera sensitivity and accessibility options.
+- Test camera collision against walls, ceilings, narrow passages, and steep terrain.
+
+Combat camera principles:
+- The player should remain the visual anchor, but the camera must widen or reframe when needed to show the companion and enemy.
+- Avoid locking the camera so tightly that the player cannot see incoming attacks or nearby threats.
+- Camera lock-on/soft target tracking may be evaluated as an optional combat mode; do not force it for all encounters.
+- Camera and combat animation must be coordinated so attacks, dodges, hit reactions, and companion actions remain readable.
+
+## What MEME WORLD should take from the movement references
 
 1. **Wall interaction / climbing**
    - Detect valid climbable surfaces and ledges.
@@ -23,32 +43,44 @@ The following clips were supplied in the planning conversation. They are not yet
 2. **Aerial dash / burst movement**
    - Fast directional burst with strong anticipation and follow-through.
    - Momentum and facing direction should remain coherent.
-   - Add restrained stylized speed trails/afterimages as separate VFX, not baked into the character animation.
+   - Add stylized speed trails/afterimages as separate VFX, not baked into the character animation.
    - Avoid making the character permanently glide or accelerate uncontrollably.
 
-3. **Momentum-based parkour**
-   - Link run → jump → aerial dash → wall contact/traversal → ledge exit/landing.
+3. **Gliding / controlled descent**
+   - Allow a deliberate transition from freefall into a stable glide pose.
+   - Control horizontal steering and descent speed within balanced limits.
+   - Add subtle wind trails/particles and cloth/character secondary motion where appropriate.
+   - Transition smoothly from glide to landing, including a landing recovery pose.
+   - Gliding is a gameplay state requiring Roblox movement logic, not just an animation clip.
+
+4. **Momentum-based parkour**
+   - Link run → jump → aerial dash → wall contact/traversal → ledge exit → glide or landing.
    - Use clear take-off, airborne, contact, and landing poses.
    - Preserve player input responsiveness and allow cancellation/branching where safe.
 
-4. **Camera and readability**
+5. **VFX and camera readability**
    - Camera may subtly respond to speed and vertical movement, but must not cause nausea.
-   - Keep the character and landing target readable.
+   - Keep the character, companion, target, and landing area readable.
    - VFX must not obscure hazards, ledges, or the character silhouette.
+   - Use separate, reusable VFX systems for dash trails, wall-contact sparks/dust, climb effects, glide wind trails, landing dust, and combat impacts.
 
 ## Animation quality rules
 
-- Keep the existing R6 rig and bone/joint naming unless inspection proves a change is necessary.
+- Keep the existing R6 rig and joint naming unless inspection proves a change is necessary.
 - Prioritize clean silhouettes, believable body weight, anticipation, follow-through, and smooth transitions.
 - Use animation blending and state transitions; do not simply snap between unrelated clips.
 - Build a small reusable animation set first, then add variants.
-- Do not imitate exact proprietary assets or copy animation files from the reference. Recreate the movement principles for MEME WORLD's own character.
+- Do not imitate exact proprietary assets or copy animation files from references. Recreate movement principles for MEME WORLD's own character.
 - Keep the system performant for Roblox, including mobile devices.
 
-## Suggested first implementation milestone
+## Suggested implementation milestones
 
-Build and test the locomotion foundation before advanced traversal:
+Milestone 0 — Read-only audit:
+1. Inspect the actual R6 rig, joints, existing animation assets, and current project setup.
+2. Inspect all reference clips and write a concise breakdown of movement states, camera behavior, and VFX.
+3. Identify technical constraints and risks before editing.
 
+Milestone 1 — Locomotion foundation:
 1. Idle
 2. Walk
 3. Run
@@ -56,41 +88,56 @@ Build and test the locomotion foundation before advanced traversal:
 5. Start / stop / directional turn
 6. Jump / fall / landing
 
-After that foundation passes, implement in this order:
-
+Milestone 2 — Traversal:
 7. Aerial dash
 8. Wall grab / wall climb
 9. Ledge exit / mantle
-10. Momentum chaining and traversal VFX
+10. Glide / controlled descent
+11. Smooth chaining and traversal VFX
+
+Milestone 3 — Third-person camera:
+12. Smooth full-body follow camera
+13. Camera orbit and collision handling
+14. Contextual framing for sprint, aerial movement, climbing, gliding, and combat
+15. Optional soft target tracking for combat, tested for readability
+
+Milestone 4 — Combat presentation:
+16. Keep player, active Meme companion(s), and enemy visible as much as practical
+17. Coordinate camera framing with attacks, dodges, hit reactions, and companion abilities
+18. Tune VFX density and camera feedback without hiding gameplay cues
 
 ## Required workflow for Claude + Blender + Roblox Studio
 
 1. Inspect the actual R6 rig, joints, existing animation assets, and current project setup before editing.
 2. Work on a duplicate/test file or branch. Never overwrite the original rig or animations during the first pass.
 3. In Blender, create or refine animation clips and validate deformation at key poses.
-4. In Roblox Studio, implement movement state detection, input handling, physics/motion, animation blending, and VFX. Blender animation alone does not implement gameplay movement.
-5. Test keyboard/controller/mobile input, slopes, corners, ledges, latency, and low-performance devices.
+4. In Roblox Studio, implement movement state detection, input handling, physics/motion, animation blending, camera behavior, and VFX.
+5. Test keyboard/controller/mobile input, slopes, corners, ledges, camera collision, latency, and low-performance devices.
 6. Report what was changed, what remains incomplete, and how to test it.
 
 ## Important implementation distinction
 
-The primary MP4 is a gameplay reference, not a source animation file. It demonstrates both animation and gameplay mechanics. Reproducing it requires:
+Reference videos are gameplay references, not source animation files. Reproducing the target requires:
 - animation clips (poses and transitions),
 - a Roblox movement controller/state machine,
 - surface/ledge detection and movement logic,
-- camera behavior,
-- optional VFX such as trails and impact bursts.
+- gliding and aerial movement physics,
+- a third-person camera controller,
+- separate VFX systems for trails, particles, and impacts.
 
 Do not claim the complete system is finished after creating animation clips only.
 
 ## Claude task prompt
 
-You are helping build the MEME WORLD Roblox character movement system. Read this document first. Treat the primary MP4 reference as the target for movement feel and traversal ideas, not as an animation file to import.
+You are helping build the MEME WORLD Roblox movement, traversal, camera, and combat presentation systems. Read this document and review all reference videos in this folder first.
 
 Start with a READ-ONLY audit:
 - identify the current R6 rig and its joints,
 - list existing animation assets/actions,
-- identify the current Roblox movement controller and scripts if the project is available,
-- report missing assets and technical constraints.
+- inspect reference clips for movement transitions, camera framing, and VFX,
+- identify the current Roblox movement controller, camera scripts, and related assets if the project is available,
+- report missing assets, technical constraints, and performance risks.
 
-Do not modify files during the audit. After reporting, propose a staged implementation plan for the locomotion foundation. Preserve existing work and ask before destructive changes. Use the hybrid movement direction: smooth, weighted natural motion with responsive anime-action bursts.
+Do not modify files during the audit. After reporting, propose a staged implementation plan. Preserve existing work and ask before destructive changes.
+
+The target is a third-person full-character action camera inspired by the readability of Pokémon Legends: Z-A combat, combined with smooth, weighted natural movement and responsive anime-action traversal. The player, Meme companion, and enemy should remain readable during combat. Include wall climbing, aerial dash, gliding, landing transitions, VFX, and camera behavior in the plan. Do not copy proprietary animation or assets from reference videos.
