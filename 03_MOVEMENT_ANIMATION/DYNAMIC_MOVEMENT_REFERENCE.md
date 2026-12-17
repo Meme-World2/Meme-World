@@ -143,6 +143,17 @@ Do not modify files during the audit. After reporting, propose a staged implemen
 The target is a third-person full-character action camera inspired by the readability of Pokémon Legends: Z-A combat, combined with smooth, weighted natural movement and responsive anime-action traversal. The player, Meme companion, and enemy should remain readable during combat. Include wall climbing, aerial dash, gliding, landing transitions, VFX, and camera behavior in the plan. Do not copy proprietary animation or assets from reference videos.
 
 
+## Existing gliding camera reference — use uploaded clip, no new clip required
+
+The owner confirms that one of the MP4 clips already uploaded in this folder includes a third-person gliding sequence with the character visible during the glide. Treat that existing segment as the primary visual reference for gliding camera framing and character visibility. During the read-only audit, identify the exact uploaded filename and timestamps for this segment, then document:
+- camera distance and angle relative to the character,
+- whether the full character remains visible,
+- camera follow smoothness and how it tracks direction/altitude,
+- how the landing area is framed,
+- how the camera transitions into and out of the glide.
+
+Do not ask the owner to find or upload another gliding-camera clip unless the existing reference proves unusable or a distinct missing behavior is identified. Do not guess the filename or timestamps; inspect the uploaded videos first.
+
 ## Dynamic Camera Distance — APPROVED
 
 Use a context-aware third-person camera distance system. The camera should adapt smoothly to gameplay state rather than staying at one fixed distance.
