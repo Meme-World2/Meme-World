@@ -141,3 +141,36 @@ Start with a READ-ONLY audit:
 Do not modify files during the audit. After reporting, propose a staged implementation plan. Preserve existing work and ask before destructive changes.
 
 The target is a third-person full-character action camera inspired by the readability of Pokémon Legends: Z-A combat, combined with smooth, weighted natural movement and responsive anime-action traversal. The player, Meme companion, and enemy should remain readable during combat. Include wall climbing, aerial dash, gliding, landing transitions, VFX, and camera behavior in the plan. Do not copy proprietary animation or assets from reference videos.
+
+
+## Dynamic Camera Distance — APPROVED
+
+Use a context-aware third-person camera distance system. The camera should adapt smoothly to gameplay state rather than staying at one fixed distance.
+
+Camera modes and intent:
+- **Exploration:** medium-close over-the-shoulder framing; keep the full player character visible during normal movement.
+- **Sprint / fast traversal:** smoothly pull back slightly and widen the field of view just enough to communicate speed while keeping the character and path readable.
+- **Jump / aerial dash:** give extra vertical and forward framing so the player can see the landing area and retain the character silhouette.
+- **Wall climbing / ledge traversal:** reposition to show the player's full body and the wall/ledge interaction; avoid pushing the camera through the wall.
+- **Gliding / falling:** pull back enough to show the full pose, direction of travel, and landing zone.
+- **Combat:** widen the framing to include the player, active Meme companion(s), and target/enemy whenever practical. Do not zoom so far out that actions become difficult to read.
+- **Close-quarters combat / tight spaces:** allow the camera to move closer or shift laterally when geometry requires it, while keeping the player visible as much as possible.
+
+Transition behavior:
+- Blend camera distance, shoulder offset, FOV, and camera aim smoothly; never snap between modes.
+- Use separate in/out smoothing so the camera can react quickly to danger but settle gently afterward.
+- Add a short, restrained camera response to dash starts, heavy landings, and major impacts; never use persistent or excessive shake.
+- Keep the player near a stable screen-space anchor, but allow modest framing shifts to show enemies, companions, and traversal targets.
+- Support player-controlled camera orbit and sensitivity settings. Contextual camera logic must not fight manual camera input.
+
+Collision and readability:
+- Use camera obstruction/collision handling so the camera does not pass through walls, ceilings, terrain, or large props.
+- When obstructed, move the camera closer or use a safe shoulder offset; restore the preferred distance gradually after the obstruction clears.
+- Never let VFX, character geometry, or UI cover critical enemy attack cues or landing surfaces.
+- Test narrow corridors, corners, low ceilings, steep slopes, vertical walls, multiple enemies, and companion formations.
+
+Tuning and implementation notes:
+- Treat distance/FOV values as tunable parameters, not hard-coded assumptions. Tune against the actual R6 scale and world geometry.
+- Prefer a damped camera controller with state-aware target framing over abrupt camera mode swaps.
+- Preserve Roblox default camera behavior only where it does not conflict with the custom third-person requirements; document any replacement or override.
+- Test keyboard/mouse, controller, and mobile touch orbit. Include options for camera sensitivity and motion intensity.
