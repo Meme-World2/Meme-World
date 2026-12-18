@@ -1,0 +1,42 @@
+﻿# Windows
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# macOS
+.DS_Store
+
+# Blender backup and temporary files
+*.blend1
+*.blend2
+*.blend@
+*.bphys
+*.blendcache_*
+/cache/
+/Caches/
+
+# Python and AI tool caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Node.js tools
+node_modules/
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.log
+*.bak
+
+# Environment variables and private credentials
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
